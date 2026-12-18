@@ -1,0 +1,213 @@
+{
+  "snapshot": {
+    "snapshot_date": "2026-10-23",
+    "tiki_run": "run_20261023T112429466622Z",
+    "trends_run": "run_20261023T112620422164Z"
+  },
+  "runs": [
+    {
+      "run_id": "pipe_20261217T112437916481Z",
+      "status": "SUCCESS",
+      "exit_code": 0,
+      "runtime_sec": 18.824,
+      "rows": {
+        "input": 586,
+        "silver_accepted": 586,
+        "silver_rejected": 0,
+        "reject_reasons": {},
+        "gold_products": 586,
+        "gold_summary_rows": 19,
+        "gmv_proxy_vnd": 790228562289
+      },
+      "tables": {
+        "silver/products": {
+          "rows": 586,
+          "checksum": "60e1353f80b320de",
+          "files": 1
+        },
+        "silver/products_rejected": {
+          "rows": 0,
+          "checksum": "73176516d25202c4",
+          "files": 0
+        },
+        "silver/trend_interest": {
+          "rows": 1860,
+          "checksum": "8315c28d77bc1f75",
+          "files": 1
+        },
+        "gold/product_affiliate": {
+          "rows": 586,
+          "checksum": "6f11c8c61a355a39",
+          "files": 1
+        },
+        "gold/category_label_summary": {
+          "rows": 19,
+          "checksum": "500bf3bc97dae591",
+          "files": 1
+        }
+      }
+    },
+    {
+      "run_id": "pipe_20261217T112457583461Z",
+      "status": "SUCCESS",
+      "exit_code": 0,
+      "runtime_sec": 18.926,
+      "rows": {
+        "input": 586,
+        "silver_accepted": 586,
+        "silver_rejected": 0,
+        "reject_reasons": {},
+        "gold_products": 586,
+        "gold_summary_rows": 19,
+        "gmv_proxy_vnd": 790228562289
+      },
+      "tables": {
+        "silver/products": {
+          "rows": 586,
+          "checksum": "60e1353f80b320de",
+          "files": 1
+        },
+        "silver/products_rejected": {
+          "rows": 0,
+          "checksum": "73176516d25202c4",
+          "files": 0
+        },
+        "silver/trend_interest": {
+          "rows": 1860,
+          "checksum": "8315c28d77bc1f75",
+          "files": 1
+        },
+        "gold/product_affiliate": {
+          "rows": 586,
+          "checksum": "6f11c8c61a355a39",
+          "files": 1
+        },
+        "gold/category_label_summary": {
+          "rows": 19,
+          "checksum": "500bf3bc97dae591",
+          "files": 1
+        }
+      }
+    }
+  ],
+  "quality_gates": [
+    {
+      "id": "G1",
+      "name": "input = accepted + rejected",
+      "expected": 586,
+      "actual": 586,
+      "pass": true
+    },
+    {
+      "id": "G2",
+      "name": "silver key unique & required not null",
+      "expected": "dup=0,null=0",
+      "actual": "dup=0,null=0",
+      "pass": true
+    },
+    {
+      "id": "G3",
+      "name": "gold product grain = silver grain",
+      "expected": "rows=586,dup=0",
+      "actual": "rows=586,dup=0",
+      "pass": true
+    },
+    {
+      "id": "G4",
+      "name": "gold summary KPI reconcile with silver",
+      "expected": "items=586,gmv=790228562289",
+      "actual": "items=586,gmv=790228562289|gp_gmv=790228562289",
+      "pass": true
+    },
+    {
+      "id": "G5",
+      "name": "every product has trend interest & label",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "G6",
+      "name": "schema contract",
+      "expected": "match",
+      "actual": "match",
+      "pass": true
+    }
+  ],
+  "rerun": {
+    "identical_logical_data": true,
+    "policy": "overwrite theo partition snapshot_date (dynamic) → cùng snapshot không nhân đôi"
+  },
+  "serving_vs_gold": {
+    "match": true,
+    "serving": {
+      "1789": 335706268000,
+      "1520": 274031922259,
+      "1882": 131802334478,
+      "1815": 45644551492,
+      "931": 2111650040
+    },
+    "gold_recomputed": {
+      "1789": 335706268000,
+      "1520": 274031922259,
+      "1882": 131802334478,
+      "1815": 45644551492,
+      "931": 2111650040
+    }
+  },
+  "schemas_pandas": {
+    "silver/products": {
+      "product_id": "int64",
+      "category_id": "int32",
+      "category_name": "object",
+      "product_name": "object",
+      "brand_name": "object",
+      "price_vnd": "int64",
+      "original_price_vnd": "int64",
+      "discount_rate": "int32",
+      "rating_average": "float64",
+      "review_count": "int64",
+      "quantity_sold": "int64",
+      "source_run_id": "object",
+      "source_file": "object",
+      "source_position": "int32",
+      "snapshot_date": "object"
+    },
+    "silver/products_rejected": {},
+    "silver/trend_interest": {
+      "trend_group": "object",
+      "keyword": "object",
+      "trend_date": "object",
+      "interest": "int32",
+      "is_partial": "bool",
+      "source_run_id": "object"
+    },
+    "gold/product_affiliate": {
+      "product_id": "int64",
+      "category_id": "int32",
+      "category_name": "object",
+      "product_name": "object",
+      "price_vnd": "int64",
+      "quantity_sold": "int64",
+      "gmv_proxy_vnd": "int64",
+      "avg_trend_interest": "float64",
+      "sold_score": "float64",
+      "rating_score": "float64",
+      "discount_score": "float64",
+      "trend_boost": "float64",
+      "trend_score": "float64",
+      "affiliate_label": "object",
+      "snapshot_date": "object"
+    },
+    "gold/category_label_summary": {
+      "category_id": "int32",
+      "category_name": "object",
+      "affiliate_label": "object",
+      "item_count": "int64",
+      "total_sold": "int64",
+      "gmv_proxy_vnd": "int64",
+      "avg_trend_score": "float64",
+      "snapshot_date": "object"
+    }
+  }
+}

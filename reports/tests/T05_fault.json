@@ -1,0 +1,18 @@
+{
+  "missing_input": {
+    "exit": 1,
+    "status": "FAILED",
+    "error": "FileNotFoundError: Bronze dataset không tồn tại: /home/minwell09/final_bigdata/data/test_runs/20261217T112713Z/raw_does_not_exist/tiki_products"
+  },
+  "bad_config_run_id": {
+    "exit": 1,
+    "status": "FAILED",
+    "error": "FileNotFoundError: Không có run _SUCCESS cho tiki_products (run_id=run_19990101T000000000000Z) trong /home/minwell09/final_bigdata/data/test_runs/20261217T112713Z/raw/tiki_products"
+  },
+  "corrupted_bronze": {
+    "exit": 1,
+    "status": "FAILED",
+    "error": "ValueError: Bronze manifest check FAILED: sha256 mismatch cat=1789_page=1.json"
+  },
+  "output_unchanged": true
+}

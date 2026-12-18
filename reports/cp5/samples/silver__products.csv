@@ -1,0 +1,6 @@
+product_id,category_id,category_name,product_name,brand_name,price_vnd,original_price_vnd,discount_rate,rating_average,review_count,quantity_sold,source_run_id,source_file,source_position,snapshot_date
+54665,1815,Thiết bị số - Phụ kiện số,Chuột không dây Logitech M185 - Hãng chính hãng - Màu,Logitech,226000,261000,13,4.7,758,7093,run_20261023T112429466622Z,cat=1815_page=1.json,6,2026-10-23
+126697,1815,Thiết bị số - Phụ kiện số,Tai Nghe Nhét Tai Sony MDR-EX15AP,Sony,142000,199000,29,4.6,573,2528,run_20261023T112429466622Z,cat=1815_page=2.json,33,2026-10-23
+356188,1815,Thiết bị số - Phụ kiện số,Chuột Có Dây Logitech B100 - Hàng Chính Hãng,Logitech,77000,150000,49,4.8,2569,32923,run_20261023T112429466622Z,cat=1815_page=1.json,12,2026-10-23
+359484,1815,Thiết bị số - Phụ kiện số,Bàn phím có dây Logitech K120 - Hàng chính hãng,Logitech,220000,220000,0,4.8,1320,13720,run_20261023T112429466622Z,cat=1815_page=1.json,14,2026-10-23
+359726,1815,Thiết bị số - Phụ kiện số,Thiết Bị Trình Chiếu Logitech R400 - Hàng Chính Hãng,Logitech,644000,1180000,45,4.6,133,1589,run_20261023T112429466622Z,cat=1815_page=2.json,21,2026-10-23

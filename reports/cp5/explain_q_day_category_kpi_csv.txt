@@ -1,0 +1,53 @@
+== Physical Plan ==
+* Sort (8)
++- Exchange (7)
+   +- * HashAggregate (6)
+      +- Exchange (5)
+         +- * HashAggregate (4)
+            +- * Project (3)
+               +- * Filter (2)
+                  +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [4]: [snapshot_date#371, category_id#373, price_vnd#377L, quantity_sold#382L]
+Batched: false
+Location: InMemoryFileIndex [file:/home/minwell09/final_bigdata/data/benchmark_cp5/csv]
+PushedFilters: [IsNotNull(snapshot_date), EqualTo(snapshot_date,2026-10-23)]
+ReadSchema: struct<snapshot_date:date,category_id:int,price_vnd:bigint,quantity_sold:bigint>
+
+(2) Filter [codegen id : 1]
+Input [4]: [snapshot_date#371, category_id#373, price_vnd#377L, quantity_sold#382L]
+Condition : (isnotnull(snapshot_date#371) AND (snapshot_date#371 = 2026-10-23))
+
+(3) Project [codegen id : 1]
+Output [3]: [category_id#373, price_vnd#377L, quantity_sold#382L]
+Input [4]: [snapshot_date#371, category_id#373, price_vnd#377L, quantity_sold#382L]
+
+(4) HashAggregate [codegen id : 1]
+Input [3]: [category_id#373, price_vnd#377L, quantity_sold#382L]
+Keys [1]: [category_id#373]
+Functions [2]: [partial_count(1), partial_sum((price_vnd#377L * quantity_sold#382L))]
+Aggregate Attributes [2]: [count#427L, sum#428L]
+Results [3]: [category_id#373, count#429L, sum#430L]
+
+(5) Exchange
+Input [3]: [category_id#373, count#429L, sum#430L]
+Arguments: hashpartitioning(category_id#373, 8), ENSURE_REQUIREMENTS, [plan_id=431]
+
+(6) HashAggregate [codegen id : 2]
+Input [3]: [category_id#373, count#429L, sum#430L]
+Keys [1]: [category_id#373]
+Functions [2]: [count(1), sum((price_vnd#377L * quantity_sold#382L))]
+Aggregate Attributes [2]: [count(1)#420L, sum((price_vnd#377L * quantity_sold#382L))#422L]
+Results [3]: [category_id#373, count(1)#420L AS items#421L, sum((price_vnd#377L * quantity_sold#382L))#422L AS gmv_vnd#423L]
+
+(7) Exchange
+Input [3]: [category_id#373, items#421L, gmv_vnd#423L]
+Arguments: rangepartitioning(category_id#373 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=435]
+
+(8) Sort [codegen id : 3]
+Input [3]: [category_id#373, items#421L, gmv_vnd#423L]
+Arguments: [category_id#373 ASC NULLS FIRST], true, 0
+
+

@@ -1,0 +1,13 @@
+{
+  "run1": "pipe_20261217T112713298737Z",
+  "run2": "pipe_20261217T112752709058Z",
+  "checksum_run1": "86e1a3efaa7b7afbf0cdae465a9d1322e1fc98463084013785d20740e6d53adb",
+  "checksum_run2": "86e1a3efaa7b7afbf0cdae465a9d1322e1fc98463084013785d20740e6d53adb",
+  "files": [
+    "gold/category_label_summary/snapshot_date=2026-12-01",
+    "gold/product_affiliate/snapshot_date=2026-12-01",
+    "silver/products/snapshot_date=2026-12-01",
+    "silver/products_rejected/snapshot_date=2026-12-01",
+    "silver/trend_interest"
+  ]
+}

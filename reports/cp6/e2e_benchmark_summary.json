@@ -1,0 +1,48 @@
+{
+  "git_commit": "6dee1d4",
+  "runs": 3,
+  "warmup": 1,
+  "env": "local[2], driver 2g, AQE off, JVM mới mỗi lần",
+  "configs": {
+    "baseline_sp200": {
+      "runs_sec": [
+        26.131,
+        26.077,
+        27.034
+      ],
+      "median_sec": 26.131,
+      "median_stage_sec": {
+        "bronze_check": 0.003,
+        "spark_start": 2.394,
+        "silver": 11.554,
+        "gold": 5.366,
+        "quality_gate": 4.791,
+        "publish": 0.001,
+        "serving": 1.204
+      },
+      "all_success": true
+    },
+    "optimized_sp8": {
+      "runs_sec": [
+        19.391,
+        18.4,
+        19.386
+      ],
+      "median_sec": 19.386,
+      "median_stage_sec": {
+        "bronze_check": 0.004,
+        "spark_start": 2.508,
+        "silver": 9.984,
+        "gold": 3.339,
+        "quality_gate": 2.448,
+        "publish": 0.002,
+        "serving": 0.712
+      },
+      "all_success": true
+    }
+  },
+  "speedup": 1.348,
+  "delta_pct": -25.81,
+  "correctness_identical": true,
+  "decision": "KEEP shuffle.partitions=8"
+}

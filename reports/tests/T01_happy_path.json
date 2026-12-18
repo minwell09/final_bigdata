@@ -1,0 +1,208 @@
+{
+  "log": {
+    "run_id": "pipe_20261217T112713298737Z",
+    "started_utc": "2026-12-17T11:27:13.298737+00:00",
+    "git_commit": "6dee1d4",
+    "config": {
+      "raw_root": "/home/minwell09/final_bigdata/data/test_runs/20261217T112713Z/raw",
+      "lake_root": "/home/minwell09/final_bigdata/data/test_runs/20261217T112713Z/lake_fixture",
+      "master": "local[2]",
+      "shuffle_partitions": 8,
+      "tiki_run": null,
+      "trends_run": null
+    },
+    "status": "SUCCESS",
+    "stage_sec": {
+      "bronze_check": 0.001,
+      "spark_start": 2.386,
+      "silver": 9.492,
+      "gold": 3.137,
+      "quality_gate": 2.309,
+      "publish": 0.001,
+      "serving": 0.775
+    },
+    "snapshot": {
+      "snapshot_date": "2026-12-01",
+      "tiki_run": "run_20261201T000000000000Z",
+      "trends_run": "run_20261201T000100000000Z"
+    },
+    "spark_version": "3.5.3",
+    "quality_gates": [
+      {
+        "id": "G1",
+        "name": "input = accepted + rejected",
+        "expected": 8,
+        "actual": 8,
+        "pass": true
+      },
+      {
+        "id": "G2",
+        "name": "silver key unique & required not null",
+        "expected": "dup=0,null=0",
+        "actual": "dup=0,null=0",
+        "pass": true
+      },
+      {
+        "id": "G3",
+        "name": "gold product grain = silver grain",
+        "expected": "rows=4,dup=0",
+        "actual": "rows=4,dup=0",
+        "pass": true
+      },
+      {
+        "id": "G4",
+        "name": "gold summary KPI reconcile with silver",
+        "expected": "items=4,gmv=123000000",
+        "actual": "items=4,gmv=123000000|gp_gmv=123000000",
+        "pass": true
+      },
+      {
+        "id": "G5",
+        "name": "every product has trend interest & label",
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "id": "G6",
+        "name": "schema contract",
+        "expected": "match",
+        "actual": "match",
+        "pass": true
+      }
+    ],
+    "rows": {
+      "input": 8,
+      "silver_accepted": 4,
+      "silver_rejected": 4,
+      "reject_reasons": {
+        "duplicate_key": 1,
+        "null_product_id": 1,
+        "invalid_rating": 1,
+        "invalid_price": 1
+      },
+      "gold_products": 4,
+      "gold_summary_rows": 4,
+      "gmv_proxy_vnd": 123000000
+    },
+    "published": [
+      "silver/products/snapshot_date=2026-12-01",
+      "silver/products_rejected/snapshot_date=2026-12-01",
+      "silver/trend_interest",
+      "gold/product_affiliate/snapshot_date=2026-12-01",
+      "gold/category_label_summary/snapshot_date=2026-12-01"
+    ],
+    "serving": {
+      "top_categories": {
+        "rows": 1,
+        "path": "data/test_runs/20261217T112713Z/serving/lake_fixture/top_categories_2026-12-01.json"
+      },
+      "top_products": {
+        "rows": 2,
+        "path": "data/test_runs/20261217T112713Z/serving/lake_fixture/top_products_2026-12-01.json"
+      }
+    },
+    "freshness_hours": 395.5,
+    "ended_utc": "2026-12-17T11:27:32.330177+00:00",
+    "runtime_sec": 19.03
+  },
+  "gold": [
+    {
+      "product_id": 1001,
+      "category_id": 1789,
+      "category_name": "Điện thoại - Máy tính bảng",
+      "product_name": "Fixture phone HOT",
+      "price_vnd": 100000,
+      "quantity_sold": 1000,
+      "gmv_proxy_vnd": 100000000,
+      "avg_trend_interest": 40.0,
+      "sold_score": 34.5438,
+      "rating_score": 20.0,
+      "discount_score": 15.0,
+      "trend_boost": 10.0,
+      "trend_score": 79.5438,
+      "affiliate_label": "HOT",
+      "snapshot_date": "2026-12-01"
+    },
+    {
+      "product_id": 1002,
+      "category_id": 1789,
+      "category_name": "Điện thoại - Máy tính bảng",
+      "product_name": "Fixture phone RISING",
+      "price_vnd": 200000,
+      "quantity_sold": 100,
+      "gmv_proxy_vnd": 20000000,
+      "avg_trend_interest": 40.0,
+      "sold_score": 23.0756,
+      "rating_score": 16.0,
+      "discount_score": 3.0,
+      "trend_boost": 10.0,
+      "trend_score": 52.0756,
+      "affiliate_label": "RISING",
+      "snapshot_date": "2026-12-01"
+    },
+    {
+      "product_id": 1004,
+      "category_id": 1520,
+      "category_name": "Làm đẹp - Sức khỏe",
+      "product_name": "Fixture beauty STABLE",
+      "price_vnd": 150000,
+      "quantity_sold": 20,
+      "gmv_proxy_vnd": 3000000,
+      "avg_trend_interest": 40.0,
+      "sold_score": 15.2226,
+      "rating_score": 12.0,
+      "discount_score": 0.0,
+      "trend_boost": 10.0,
+      "trend_score": 37.2226,
+      "affiliate_label": "STABLE",
+      "snapshot_date": "2026-12-01"
+    },
+    {
+      "product_id": 1003,
+      "category_id": 1520,
+      "category_name": "Làm đẹp - Sức khỏe",
+      "product_name": "Fixture beauty COLD",
+      "price_vnd": 50000,
+      "quantity_sold": 0,
+      "gmv_proxy_vnd": 0,
+      "avg_trend_interest": 40.0,
+      "sold_score": 0.0,
+      "rating_score": 0.0,
+      "discount_score": 0.0,
+      "trend_boost": 10.0,
+      "trend_score": 10.0,
+      "affiliate_label": "COLD",
+      "snapshot_date": "2026-12-01"
+    }
+  ],
+  "serving": {
+    "query": "top_categories",
+    "snapshot_date": "2026-12-01",
+    "filter": {
+      "snapshot_date": "2026-12-01",
+      "category_id": null,
+      "affiliate_label": [
+        "HOT",
+        "RISING"
+      ]
+    },
+    "units": {
+      "hot_rising_gmv_vnd": "VND (price × quantity_sold)",
+      "hot_rising_sold": "sản phẩm đã bán (lũy kế Tiki)"
+    },
+    "sql": "SELECT category_id, category_name, SUM(item_count) AS hot_rising_items, SUM(total_sold) AS hot_rising_sold, SUM(gmv_proxy_vnd) AS hot_rising_gmv_vnd, ROUND(SUM(gmv_proxy_vnd) / 1e9, 3) AS hot_rising_gmv_billion_vnd FROM gold_category_label_summary WHERE snapshot_date = DATE'2026-12-01' AND affiliate_label IN ('HOT', 'RISING') GROUP BY category_id, category_name ORDER BY hot_rising_gmv_vnd DESC, category_id LIMIT 5",
+    "generated_utc": "2026-12-17T11:27:31.297280+00:00",
+    "rows": [
+      {
+        "category_id": 1789,
+        "category_name": "Điện thoại - Máy tính bảng",
+        "hot_rising_items": 2,
+        "hot_rising_sold": 1100,
+        "hot_rising_gmv_vnd": 120000000,
+        "hot_rising_gmv_billion_vnd": 0.12
+      }
+    ]
+  },
+  "checksum": "86e1a3efaa7b7afbf0cdae465a9d1322e1fc98463084013785d20740e6d53adb"
+}

@@ -1,0 +1,60 @@
+{
+ "data": [
+  {
+   "id": 1003,
+   "name": "Fixture beauty COLD",
+   "brand_name": "FixtureBrand",
+   "price": 50000,
+   "original_price": 50000,
+   "discount_rate": 0,
+   "rating_average": 0.0,
+   "review_count": 0,
+   "quantity_sold": {
+    "text": "Đã bán 0",
+    "value": 0
+   }
+  },
+  {
+   "id": 1004,
+   "name": "Fixture beauty STABLE",
+   "brand_name": "FixtureBrand",
+   "price": 150000,
+   "original_price": 150000,
+   "discount_rate": 0,
+   "rating_average": 3.0,
+   "review_count": 10,
+   "quantity_sold": {
+    "text": "Đã bán 20",
+    "value": 20
+   }
+  },
+  {
+   "id": 1005,
+   "name": "Fixture negative price",
+   "brand_name": "FixtureBrand",
+   "price": -5,
+   "original_price": -5,
+   "discount_rate": 0,
+   "rating_average": 4.0,
+   "review_count": 10,
+   "quantity_sold": {
+    "text": "Đã bán 3",
+    "value": 3
+   }
+  },
+  {
+   "id": 1006,
+   "name": "Fixture bad rating",
+   "brand_name": "FixtureBrand",
+   "price": 90000,
+   "original_price": 90000,
+   "discount_rate": 0,
+   "rating_average": 7.5,
+   "review_count": 10,
+   "quantity_sold": {
+    "text": "Đã bán 3",
+    "value": 3
+   }
+  }
+ ]
+}

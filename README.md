@@ -151,3 +151,58 @@ Xuất ra `reports/benchmark_before_after.png`, `docs/BigData_DoAn4_Brief_Checkp
 - `checkpoint-2` — Hoàn thành Ingestion & Raw Storage
 - `baseline-cp4` — Freeze pipeline gốc Đồ án 4
 - `optimized-cp4` / `checkpoint-4` — Bản tối ưu (`E02`: `shuffle.partitions=8`, -28.33% runtime, -92.9% tasks, 7/7 correctness PASS)
+
+---
+
+## 9. Đồ án 5 (Checkpoint 5 – Storage & Serving)
+
+Kiến trúc & data contract: [docs/architecture_cp5_cp6.md](docs/architecture_cp5_cp6.md) · tóm tắt: [checkpoint5.md](checkpoint5.md)
+
+```
+Bronze  data/raw/<dataset>/ingest_date=/run_<UTC>/         raw bất biến + _manifest.json (sha256) + _SUCCESS
+Silver  data/lake/silver/products/snapshot_date=YYYY-MM-DD/ Parquet, key (snapshot_date, product_id)
+        data/lake/silver/products_rejected/                 bản ghi bị cách ly + reject_reason
+        data/lake/silver/trend_interest/                    keyword × ngày (không partition)
+Gold    data/lake/gold/product_affiliate/                   1 sản phẩm × 1 snapshot: trend_score, affiliate_label, gmv_proxy_vnd
+        data/lake/gold/category_label_summary/              snapshot × danh mục × nhãn: item_count, total_sold, gmv_proxy_vnd
+Serving src/serve_query.py (Spark SQL) → reports/serving/*.csv|json
+```
+
+Nếu máy mới clone chưa có raw: `python src/ingest_all.py` (dữ liệu mới) **hoặc** giải nén raw snapshot
+`2026-10-23` của nhóm vào `data/raw/` (manifest đã commit, pipeline tự kiểm sha256).
+
+| Bước | Lệnh | Evidence |
+|---|---|---|
+| Pipeline Bronze → Silver → Gold → Serving | `python src/run_pipeline.py` | `logs/pipeline_runs.jsonl`, `data/lake/`, `reports/serving/` |
+| Truy vấn serving (snapshot/danh mục tuỳ chọn) | `python src/serve_query.py --category 1520` | `reports/serving/top_*_<snapshot>.csv|json` |
+| Quality gate + rerun 2 lần + serving vs Gold | `python src/quality_report_cp5.py` | `reports/cp5/quality_report.md|json`, `lake_tree.txt`, `samples/` |
+| Benchmark CSV vs Parquet vs Parquet partitioned | `python src/run_storage_benchmark_cp5.py --scale 2000 --runs 5` | `reports/cp5/storage_benchmark.csv|png`, `storage_benchmark_summary.json`, `explain_*.txt` |
+
+Rerun policy: mỗi lần chạy ghi vào `_staging/<run_id>` → quality gate → **thay đúng partition `snapshot_date`**
+(không append) → cập nhật `_meta/latest.json`. Cùng snapshot chạy lại ⇒ dữ liệu logic giống hệt (đã kiểm checksum).
+Giới hạn: publish bằng rename trên local FS **không phải giao dịch ACID**; benchmark chạy `local[2]` trên dữ liệu
+nhân bản từ snapshot thật (không phải benchmark cluster).
+
+## 10. Đồ án 6 (Checkpoint 6 – Integration & Testing)
+
+Tóm tắt, issue log & readiness: [checkpoint6.md](checkpoint6.md)
+
+```bash
+python src/run_pipeline.py --help                 # config: --raw-root --lake-root --tiki-run --trends-run --shuffle-partitions
+python tests/run_integration_tests.py             # T01–T06 → reports/test-results.csv, reports/tests/
+python src/run_e2e_benchmark_cp6.py --runs 3      # e2e baseline (shuffle 200) vs optimized (8) → reports/cp6/
+python tools/generate_cp56_reports.py             # sơ đồ + điền docx/pptx CP5, CP6 từ docs/templates/
+```
+
+Exit code của `run_pipeline.py`: `0` SUCCESS · `1` lỗi input/config/runtime (không publish) · `3` quality gate FAIL (không publish).
+Test chạy trong sandbox `data/test_runs/` với fixture `tests/fixtures/raw` (sinh bằng `tests/build_fixture.py`),
+không chạm vào `data/raw` hay `data/lake` thật.
+
+| Test | Nội dung |
+|---|---|
+| T01 Happy path | Fixture 4 sản phẩm hợp lệ → nhãn, trend_score, GMV đúng expected tính tay; serving đúng |
+| T02 Quality | null id / giá âm / rating 7,5 / trùng khóa → quarantine đúng reason, không lọt vào Silver |
+| T03 Reconciliation | Snapshot thật: raw (đếm bằng Python) = Silver + rejected = Gold; ΣGMV khớp mọi tầng; serving = Gold |
+| T04 Rerun | Chạy lại cùng snapshot → checksum logic = T01, không nhân đôi |
+| T05 Fault | Thiếu input / run_id sai / file Bronze bị sửa → exit 1, FAILED, output cũ giữ nguyên |
+| T06 Recovery | Khôi phục input, chạy lại → SUCCESS, checksum = T01 |

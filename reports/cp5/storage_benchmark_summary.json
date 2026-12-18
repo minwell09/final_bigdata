@@ -1,0 +1,176 @@
+{
+  "generated_utc": "2026-12-17T11:19:10.477395+00:00",
+  "git_commit": "6dee1d4",
+  "dataset": {
+    "source": "silver/products (Tiki snapshot thật) × scale",
+    "scale": 2000,
+    "days": 30,
+    "rows": 1172000,
+    "filter_day": "2026-10-23",
+    "prepare_sec": 20.4
+  },
+  "env": {
+    "spark": "3.5.3",
+    "master": "local[2]",
+    "driver_memory": "2g",
+    "shuffle_partitions": 8,
+    "aqe": false,
+    "parquet_codec": "snappy",
+    "csv": "header, không nén, schema tường minh",
+    "runs_per_layout": 5,
+    "warmup": 1,
+    "order": "xoay vòng",
+    "cache": "không"
+  },
+  "storage": {
+    "csv": {
+      "bytes": 270753330,
+      "files": 8,
+      "avg_file_kb": 33050.9
+    },
+    "parquet": {
+      "bytes": 23934078,
+      "files": 8,
+      "avg_file_kb": 2921.6
+    },
+    "parquet_part": {
+      "bytes": 14417979,
+      "files": 30,
+      "avg_file_kb": 469.3
+    }
+  },
+  "storage_saving_pct": {
+    "parquet": 91.16,
+    "parquet_part": 94.67
+  },
+  "queries": {
+    "q_day_category_kpi": {
+      "csv": {
+        "runs_sec": [
+          2.2508,
+          2.1337,
+          2.0867,
+          2.0434,
+          2.0973
+        ],
+        "median_sec": 2.0973
+      },
+      "parquet": {
+        "runs_sec": [
+          0.3675,
+          0.3083,
+          0.265,
+          0.2709,
+          0.3074
+        ],
+        "median_sec": 0.3074,
+        "speedup_vs_csv": 6.82
+      },
+      "parquet_part": {
+        "runs_sec": [
+          0.3018,
+          0.297,
+          0.3133,
+          0.2611,
+          0.3071
+        ],
+        "median_sec": 0.3018,
+        "speedup_vs_csv": 6.95
+      },
+      "result_identical": true,
+      "result": [
+        {
+          "category_id": 931,
+          "items": 8040,
+          "gmv_vnd": 552395999628
+        },
+        {
+          "category_id": 1520,
+          "items": 8040,
+          "gmv_vnd": 18735159389730
+        },
+        {
+          "category_id": 1789,
+          "items": 7102,
+          "gmv_vnd": 37853530310020
+        },
+        {
+          "category_id": 1815,
+          "items": 8040,
+          "gmv_vnd": 5844232587190
+        },
+        {
+          "category_id": 1882,
+          "items": 8040,
+          "gmv_vnd": 10988921037187
+        }
+      ],
+      "parquet_part_partition_filters": "PartitionFilters: [isnotnull(snapshot_date#638), (snapshot_date#638 = 2026-10-23)]",
+      "parquet_read_schema": "ReadSchema: struct<snapshot_date:date,category_id:int,price_vnd:bigint,quantity_sold:bigint>"
+    },
+    "q_all_category_kpi": {
+      "csv": {
+        "runs_sec": [
+          1.8393,
+          1.8349,
+          1.7831,
+          1.8754,
+          1.8254
+        ],
+        "median_sec": 1.8349
+      },
+      "parquet": {
+        "runs_sec": [
+          0.3171,
+          0.2873,
+          0.244,
+          0.2272,
+          0.2282
+        ],
+        "median_sec": 0.244,
+        "speedup_vs_csv": 7.52
+      },
+      "parquet_part": {
+        "runs_sec": [
+          0.2851,
+          0.3064,
+          0.3048,
+          0.256,
+          0.3061
+        ],
+        "median_sec": 0.3048,
+        "speedup_vs_csv": 6.02
+      },
+      "result_identical": true,
+      "result": [
+        {
+          "category_id": 931,
+          "items": 240000,
+          "gmv_vnd": 16540369869928
+        },
+        {
+          "category_id": 1520,
+          "items": 240000,
+          "gmv_vnd": 558116243991416
+        },
+        {
+          "category_id": 1789,
+          "items": 212000,
+          "gmv_vnd": 1120567158859710
+        },
+        {
+          "category_id": 1815,
+          "items": 240000,
+          "gmv_vnd": 174618273598515
+        },
+        {
+          "category_id": 1882,
+          "items": 240000,
+          "gmv_vnd": 328634282043786
+        }
+      ],
+      "parquet_part_partition_filters": null,
+      "parquet_read_schema": "ReadSchema: struct<category_id:int,price_vnd:bigint,quantity_sold:bigint>"
+    }
+  }
+}

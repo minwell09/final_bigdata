@@ -1,0 +1,100 @@
+{
+  "query": "top_products",
+  "snapshot_date": "2026-10-23",
+  "filter": {
+    "snapshot_date": "2026-10-23",
+    "category_id": 1789,
+    "affiliate_label": [
+      "HOT",
+      "RISING"
+    ]
+  },
+  "units": {
+    "price_vnd": "VND",
+    "trend_score": "điểm 0–100"
+  },
+  "sql": "SELECT product_id, product_name, price_vnd, quantity_sold, trend_score, affiliate_label FROM gold_product_affiliate WHERE snapshot_date = DATE'2026-10-23' AND category_id = 1789 AND affiliate_label IN ('HOT', 'RISING') ORDER BY trend_score DESC, product_id LIMIT 10",
+  "generated_utc": "2026-12-17T11:25:16.237140+00:00",
+  "rows": [
+    {
+      "product_id": 278890829,
+      "product_name": "Điện Thoại Samsung Galaxy A17 5G, Camera 50MP & IOS, Kính Cường Lực Gorilla Victus, AI Gemini - Hàng Chính Hãng",
+      "price_vnd": 4890000,
+      "quantity_sold": 6207,
+      "trend_score": 82.2772,
+      "affiliate_label": "HOT"
+    },
+    {
+      "product_id": 279411764,
+      "product_name": "Máy Tính Bảng Samsung Galaxy Tab A11 WiFi (4GB/64GB) - Hàng chính hãng",
+      "price_vnd": 3090000,
+      "quantity_sold": 186,
+      "trend_score": 73.8327,
+      "affiliate_label": "HOT"
+    },
+    {
+      "product_id": 278628866,
+      "product_name": "Apple iPhone 17 Pro Max",
+      "price_vnd": 33090000,
+      "quantity_sold": 6263,
+      "trend_score": 73.2772,
+      "affiliate_label": "HOT"
+    },
+    {
+      "product_id": 278505394,
+      "product_name": "Điện Thoại Samsung Galaxy A17 LTE (8/128GB), Kính Cường Lực Gorilla Victus, Camera 50MP & IOS, AI Gemini - Hàng Chính Hãng",
+      "price_vnd": 6990000,
+      "quantity_sold": 1420,
+      "trend_score": 69.5728,
+      "affiliate_label": "HOT"
+    },
+    {
+      "product_id": 163914808,
+      "product_name": "Điện thoại bàn Panasonic  KX-TS500MX-hàng chính hãng",
+      "price_vnd": 320000,
+      "quantity_sold": 1011,
+      "trend_score": 67.8756,
+      "affiliate_label": "HOT"
+    },
+    {
+      "product_id": 278628812,
+      "product_name": "Apple iPhone 17 Pro",
+      "price_vnd": 30990000,
+      "quantity_sold": 658,
+      "trend_score": 65.7308,
+      "affiliate_label": "HOT"
+    },
+    {
+      "product_id": 277619147,
+      "product_name": "Máy tính bảng iPad Gen 11 (A16) WiFi",
+      "price_vnd": 11500000,
+      "quantity_sold": 483,
+      "trend_score": 64.1876,
+      "affiliate_label": "RISING"
+    },
+    {
+      "product_id": 279703811,
+      "product_name": "Apple iPhone 18 Pro Max",
+      "price_vnd": 46500000,
+      "quantity_sold": 209,
+      "trend_score": 60.0127,
+      "affiliate_label": "RISING"
+    },
+    {
+      "product_id": 279447192,
+      "product_name": "Máy Tính Bảng Galaxy Tab S10 Lite Wifi (6GB/128GB) - Hàng Chính Hãng",
+      "price_vnd": 10990000,
+      "quantity_sold": 202,
+      "trend_score": 59.8432,
+      "affiliate_label": "RISING"
+    },
+    {
+      "product_id": 226552005,
+      "product_name": "Điện thoại bàn Panasonic KX-TSC11 hàng chính hãng",
+      "price_vnd": 620000,
+      "quantity_sold": 125,
+      "trend_score": 57.4586,
+      "affiliate_label": "RISING"
+    }
+  ]
+}

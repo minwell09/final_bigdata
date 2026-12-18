@@ -1,0 +1,31 @@
+{
+  "run_id": "run_20261201T000000000000Z",
+  "dataset": "tiki_products",
+  "status": "SUCCESS",
+  "source": {
+    "type": "fixture"
+  },
+  "params": {},
+  "ingest_started_utc": "2026-12-01T00:00:00+00:00",
+  "ingest_ended_utc": "2026-12-01T00:00:05+00:00",
+  "file_count": 2,
+  "total_bytes": 2295,
+  "total_records": 0,
+  "files": [
+    {
+      "file": "cat=1789_page=1.json",
+      "bytes": 1162,
+      "sha256": "55dcfc33485846b97d027c8edd8bb032c3f141d061f2ebea2760d49febf7a38a",
+      "records": 0,
+      "duplicate_of_run": null
+    },
+    {
+      "file": "cat=1520_page=1.json",
+      "bytes": 1133,
+      "sha256": "9bdd2b674770069dcf9c019233fc03b9cea2d0c51e628245c7a60aaa81737676",
+      "records": 0,
+      "duplicate_of_run": null
+    }
+  ],
+  "errors": []
+}

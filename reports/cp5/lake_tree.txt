@@ -1,0 +1,6 @@
+lake/_meta/latest.json  (436 B)
+lake/gold/category_label_summary/snapshot_date=2026-10-23/part-00000-e9cea78f-ee23-417d-8a13-9243ea3197c5.c000.snappy.parquet  (2,957 B)
+lake/gold/product_affiliate/snapshot_date=2026-10-23/part-00000-597b279a-8986-467b-b19d-849f13c6afd9.c000.snappy.parquet  (52,479 B)
+lake/silver/products/snapshot_date=2026-10-23/part-00000-f2db9381-1c85-4083-b213-803b5de62452.c000.snappy.parquet  (48,822 B)
+lake/silver/trend_interest/_SUCCESS  (0 B)
+lake/silver/trend_interest/part-00000-9979c014-9071-48be-a812-791e8cc802f1-c000.snappy.parquet  (6,378 B)

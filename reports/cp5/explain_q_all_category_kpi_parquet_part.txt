@@ -1,0 +1,51 @@
+== Physical Plan ==
+* Sort (8)
++- Exchange (7)
+   +- * HashAggregate (6)
+      +- Exchange (5)
+         +- * HashAggregate (4)
+            +- * Project (3)
+               +- * ColumnarToRow (2)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [4]: [category_id#1970, price_vnd#1974L, quantity_sold#1979L, snapshot_date#1984]
+Batched: true
+Location: InMemoryFileIndex [file:/home/minwell09/final_bigdata/data/benchmark_cp5/parquet_part]
+ReadSchema: struct<category_id:int,price_vnd:bigint,quantity_sold:bigint>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [4]: [category_id#1970, price_vnd#1974L, quantity_sold#1979L, snapshot_date#1984]
+
+(3) Project [codegen id : 1]
+Output [3]: [category_id#1970, price_vnd#1974L, quantity_sold#1979L]
+Input [4]: [category_id#1970, price_vnd#1974L, quantity_sold#1979L, snapshot_date#1984]
+
+(4) HashAggregate [codegen id : 1]
+Input [3]: [category_id#1970, price_vnd#1974L, quantity_sold#1979L]
+Keys [1]: [category_id#1970]
+Functions [2]: [partial_count(1), partial_sum((price_vnd#1974L * quantity_sold#1979L))]
+Aggregate Attributes [2]: [count#2025L, sum#2026L]
+Results [3]: [category_id#1970, count#2027L, sum#2028L]
+
+(5) Exchange
+Input [3]: [category_id#1970, count#2027L, sum#2028L]
+Arguments: hashpartitioning(category_id#1970, 8), ENSURE_REQUIREMENTS, [plan_id=1839]
+
+(6) HashAggregate [codegen id : 2]
+Input [3]: [category_id#1970, count#2027L, sum#2028L]
+Keys [1]: [category_id#1970]
+Functions [2]: [count(1), sum((price_vnd#1974L * quantity_sold#1979L))]
+Aggregate Attributes [2]: [count(1)#2017L, sum((price_vnd#1974L * quantity_sold#1979L))#2019L]
+Results [3]: [category_id#1970, count(1)#2017L AS items#2018L, sum((price_vnd#1974L * quantity_sold#1979L))#2019L AS gmv_vnd#2020L]
+
+(7) Exchange
+Input [3]: [category_id#1970, items#2018L, gmv_vnd#2020L]
+Arguments: rangepartitioning(category_id#1970 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=1843]
+
+(8) Sort [codegen id : 3]
+Input [3]: [category_id#1970, items#2018L, gmv_vnd#2020L]
+Arguments: [category_id#1970 ASC NULLS FIRST], true, 0
+
+

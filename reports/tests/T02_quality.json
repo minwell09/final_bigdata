@@ -1,0 +1,104 @@
+{
+  "rejected": [
+    {
+      "product_id": NaN,
+      "category_id": 1789,
+      "product_name": "Fixture null id",
+      "price": 10000.0,
+      "rating_average": 4.0,
+      "discount_rate": 0.0,
+      "quantity_sold": 1,
+      "source_run_id": "run_20261201T000000000000Z",
+      "source_file": "cat=1789_page=1.json",
+      "source_position": 4,
+      "reject_reason": "null_product_id",
+      "snapshot_date": "2026-12-01"
+    },
+    {
+      "product_id": 1005.0,
+      "category_id": 1520,
+      "product_name": "Fixture negative price",
+      "price": -5.0,
+      "rating_average": 4.0,
+      "discount_rate": 0.0,
+      "quantity_sold": 3,
+      "source_run_id": "run_20261201T000000000000Z",
+      "source_file": "cat=1520_page=1.json",
+      "source_position": 3,
+      "reject_reason": "invalid_price",
+      "snapshot_date": "2026-12-01"
+    },
+    {
+      "product_id": 1006.0,
+      "category_id": 1520,
+      "product_name": "Fixture bad rating",
+      "price": 90000.0,
+      "rating_average": 7.5,
+      "discount_rate": 0.0,
+      "quantity_sold": 3,
+      "source_run_id": "run_20261201T000000000000Z",
+      "source_file": "cat=1520_page=1.json",
+      "source_position": 4,
+      "reject_reason": "invalid_rating",
+      "snapshot_date": "2026-12-01"
+    },
+    {
+      "product_id": 1001.0,
+      "category_id": 1789,
+      "product_name": "Fixture phone HOT (duplicate)",
+      "price": 100000.0,
+      "rating_average": 5.0,
+      "discount_rate": 50.0,
+      "quantity_sold": 1000,
+      "source_run_id": "run_20261201T000000000000Z",
+      "source_file": "cat=1789_page=1.json",
+      "source_position": 3,
+      "reject_reason": "duplicate_key",
+      "snapshot_date": "2026-12-01"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "name": "input = accepted + rejected",
+      "expected": 8,
+      "actual": 8,
+      "pass": true
+    },
+    {
+      "id": "G2",
+      "name": "silver key unique & required not null",
+      "expected": "dup=0,null=0",
+      "actual": "dup=0,null=0",
+      "pass": true
+    },
+    {
+      "id": "G3",
+      "name": "gold product grain = silver grain",
+      "expected": "rows=4,dup=0",
+      "actual": "rows=4,dup=0",
+      "pass": true
+    },
+    {
+      "id": "G4",
+      "name": "gold summary KPI reconcile with silver",
+      "expected": "items=4,gmv=123000000",
+      "actual": "items=4,gmv=123000000|gp_gmv=123000000",
+      "pass": true
+    },
+    {
+      "id": "G5",
+      "name": "every product has trend interest & label",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "G6",
+      "name": "schema contract",
+      "expected": "match",
+      "actual": "match",
+      "pass": true
+    }
+  ]
+}

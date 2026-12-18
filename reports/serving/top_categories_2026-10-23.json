@@ -1,0 +1,60 @@
+{
+  "query": "top_categories",
+  "snapshot_date": "2026-10-23",
+  "filter": {
+    "snapshot_date": "2026-10-23",
+    "category_id": null,
+    "affiliate_label": [
+      "HOT",
+      "RISING"
+    ]
+  },
+  "units": {
+    "hot_rising_gmv_vnd": "VND (price × quantity_sold)",
+    "hot_rising_sold": "sản phẩm đã bán (lũy kế Tiki)"
+  },
+  "sql": "SELECT category_id, category_name, SUM(item_count) AS hot_rising_items, SUM(total_sold) AS hot_rising_sold, SUM(gmv_proxy_vnd) AS hot_rising_gmv_vnd, ROUND(SUM(gmv_proxy_vnd) / 1e9, 3) AS hot_rising_gmv_billion_vnd FROM gold_category_label_summary WHERE snapshot_date = DATE'2026-10-23' AND affiliate_label IN ('HOT', 'RISING') GROUP BY category_id, category_name ORDER BY hot_rising_gmv_vnd DESC, category_id LIMIT 5",
+  "generated_utc": "2026-12-17T11:25:16.122954+00:00",
+  "rows": [
+    {
+      "category_id": 1789,
+      "category_name": "Điện thoại - Máy tính bảng",
+      "hot_rising_items": 25,
+      "hot_rising_sold": 27230,
+      "hot_rising_gmv_vnd": 335706268000,
+      "hot_rising_gmv_billion_vnd": 335.706
+    },
+    {
+      "category_id": 1520,
+      "category_name": "Làm đẹp - Sức khỏe",
+      "hot_rising_items": 116,
+      "hot_rising_sold": 3021864,
+      "hot_rising_gmv_vnd": 274031922259,
+      "hot_rising_gmv_billion_vnd": 274.032
+    },
+    {
+      "category_id": 1882,
+      "category_name": "Điện gia dụng",
+      "hot_rising_items": 107,
+      "hot_rising_sold": 169221,
+      "hot_rising_gmv_vnd": 131802334478,
+      "hot_rising_gmv_billion_vnd": 131.802
+    },
+    {
+      "category_id": 1815,
+      "category_name": "Thiết bị số - Phụ kiện số",
+      "hot_rising_items": 101,
+      "hot_rising_sold": 138137,
+      "hot_rising_gmv_vnd": 45644551492,
+      "hot_rising_gmv_billion_vnd": 45.645
+    },
+    {
+      "category_id": 931,
+      "category_name": "Thời trang nữ",
+      "hot_rising_items": 19,
+      "hot_rising_sold": 8676,
+      "hot_rising_gmv_vnd": 2111650040,
+      "hot_rising_gmv_billion_vnd": 2.112
+    }
+  ]
+}

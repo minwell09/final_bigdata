@@ -1,0 +1,42 @@
+== Physical Plan ==
+* Sort (6)
++- Exchange (5)
+   +- * HashAggregate (4)
+      +- Exchange (3)
+         +- * HashAggregate (2)
+            +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [3]: [category_id#1719, price_vnd#1723L, quantity_sold#1728L]
+Batched: false
+Location: InMemoryFileIndex [file:/home/minwell09/final_bigdata/data/benchmark_cp5/csv]
+ReadSchema: struct<category_id:int,price_vnd:bigint,quantity_sold:bigint>
+
+(2) HashAggregate [codegen id : 1]
+Input [3]: [category_id#1719, price_vnd#1723L, quantity_sold#1728L]
+Keys [1]: [category_id#1719]
+Functions [2]: [partial_count(1), partial_sum((price_vnd#1723L * quantity_sold#1728L))]
+Aggregate Attributes [2]: [count#1773L, sum#1774L]
+Results [3]: [category_id#1719, count#1775L, sum#1776L]
+
+(3) Exchange
+Input [3]: [category_id#1719, count#1775L, sum#1776L]
+Arguments: hashpartitioning(category_id#1719, 8), ENSURE_REQUIREMENTS, [plan_id=1626]
+
+(4) HashAggregate [codegen id : 2]
+Input [3]: [category_id#1719, count#1775L, sum#1776L]
+Keys [1]: [category_id#1719]
+Functions [2]: [count(1), sum((price_vnd#1723L * quantity_sold#1728L))]
+Aggregate Attributes [2]: [count(1)#1765L, sum((price_vnd#1723L * quantity_sold#1728L))#1767L]
+Results [3]: [category_id#1719, count(1)#1765L AS items#1766L, sum((price_vnd#1723L * quantity_sold#1728L))#1767L AS gmv_vnd#1768L]
+
+(5) Exchange
+Input [3]: [category_id#1719, items#1766L, gmv_vnd#1768L]
+Arguments: rangepartitioning(category_id#1719 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=1630]
+
+(6) Sort [codegen id : 3]
+Input [3]: [category_id#1719, items#1766L, gmv_vnd#1768L]
+Arguments: [category_id#1719 ASC NULLS FIRST], true, 0
+
+

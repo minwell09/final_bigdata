@@ -1,0 +1,45 @@
+{
+  "run_id": "run_20261201T000100000000Z",
+  "dataset": "google_trends",
+  "status": "SUCCESS",
+  "source": {
+    "type": "fixture"
+  },
+  "params": {},
+  "ingest_started_utc": "2026-12-01T00:00:00+00:00",
+  "ingest_ended_utc": "2026-12-01T00:00:05+00:00",
+  "file_count": 4,
+  "total_bytes": 475,
+  "total_records": 0,
+  "files": [
+    {
+      "file": "interest_over_time_g1.csv",
+      "bytes": 130,
+      "sha256": "d7dbd5cb765bb91481931a2052b6ba5a1a6546b660e8ab62a9bb72d96d889af2",
+      "records": 0,
+      "duplicate_of_run": null
+    },
+    {
+      "file": "interest_over_time_g2.csv",
+      "bytes": 132,
+      "sha256": "9e4f49fb2c0f4b9c7de39261db7f3d622a314d2891c68fb581aa2566e984e8e8",
+      "records": 0,
+      "duplicate_of_run": null
+    },
+    {
+      "file": "interest_over_time_g3.csv",
+      "bytes": 105,
+      "sha256": "8aa1daa94b2890f2ca540350b06ab5b9a1f3f7240a3d3a8601f550d09bf1f43f",
+      "records": 0,
+      "duplicate_of_run": null
+    },
+    {
+      "file": "interest_over_time_g4.csv",
+      "bytes": 108,
+      "sha256": "e42f2dad330b435c53cc4d5214c43def15bc4b7d9fb5163c27753e75c2bcfb6a",
+      "records": 0,
+      "duplicate_of_run": null
+    }
+  ],
+  "errors": []
+}

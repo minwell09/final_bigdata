@@ -1,0 +1,110 @@
+{
+  "log": {
+    "run_id": "pipe_20261217T112813183894Z",
+    "started_utc": "2026-12-17T11:28:13.183894+00:00",
+    "git_commit": "6dee1d4",
+    "config": {
+      "raw_root": "/home/minwell09/final_bigdata/data/test_runs/20261217T112713Z/raw",
+      "lake_root": "/home/minwell09/final_bigdata/data/test_runs/20261217T112713Z/lake_fixture",
+      "master": "local[2]",
+      "shuffle_partitions": 8,
+      "tiki_run": null,
+      "trends_run": null
+    },
+    "status": "SUCCESS",
+    "stage_sec": {
+      "bronze_check": 0.001,
+      "spark_start": 2.427,
+      "silver": 9.086,
+      "gold": 3.394,
+      "quality_gate": 2.509,
+      "publish": 0.002,
+      "serving": 0.798
+    },
+    "snapshot": {
+      "snapshot_date": "2026-12-01",
+      "tiki_run": "run_20261201T000000000000Z",
+      "trends_run": "run_20261201T000100000000Z"
+    },
+    "spark_version": "3.5.3",
+    "quality_gates": [
+      {
+        "id": "G1",
+        "name": "input = accepted + rejected",
+        "expected": 8,
+        "actual": 8,
+        "pass": true
+      },
+      {
+        "id": "G2",
+        "name": "silver key unique & required not null",
+        "expected": "dup=0,null=0",
+        "actual": "dup=0,null=0",
+        "pass": true
+      },
+      {
+        "id": "G3",
+        "name": "gold product grain = silver grain",
+        "expected": "rows=4,dup=0",
+        "actual": "rows=4,dup=0",
+        "pass": true
+      },
+      {
+        "id": "G4",
+        "name": "gold summary KPI reconcile with silver",
+        "expected": "items=4,gmv=123000000",
+        "actual": "items=4,gmv=123000000|gp_gmv=123000000",
+        "pass": true
+      },
+      {
+        "id": "G5",
+        "name": "every product has trend interest & label",
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "id": "G6",
+        "name": "schema contract",
+        "expected": "match",
+        "actual": "match",
+        "pass": true
+      }
+    ],
+    "rows": {
+      "input": 8,
+      "silver_accepted": 4,
+      "silver_rejected": 4,
+      "reject_reasons": {
+        "duplicate_key": 1,
+        "null_product_id": 1,
+        "invalid_rating": 1,
+        "invalid_price": 1
+      },
+      "gold_products": 4,
+      "gold_summary_rows": 4,
+      "gmv_proxy_vnd": 123000000
+    },
+    "published": [
+      "silver/products/snapshot_date=2026-12-01",
+      "silver/products_rejected/snapshot_date=2026-12-01",
+      "silver/trend_interest",
+      "gold/product_affiliate/snapshot_date=2026-12-01",
+      "gold/category_label_summary/snapshot_date=2026-12-01"
+    ],
+    "serving": {
+      "top_categories": {
+        "rows": 1,
+        "path": "data/test_runs/20261217T112713Z/serving/lake_fixture/top_categories_2026-12-01.json"
+      },
+      "top_products": {
+        "rows": 2,
+        "path": "data/test_runs/20261217T112713Z/serving/lake_fixture/top_products_2026-12-01.json"
+      }
+    },
+    "freshness_hours": 395.5,
+    "ended_utc": "2026-12-17T11:28:32.107594+00:00",
+    "runtime_sec": 18.922
+  },
+  "checksum": "86e1a3efaa7b7afbf0cdae465a9d1322e1fc98463084013785d20740e6d53adb"
+}

@@ -1,0 +1,60 @@
+{
+ "data": [
+  {
+   "id": 1001,
+   "name": "Fixture phone HOT",
+   "brand_name": "FixtureBrand",
+   "price": 100000,
+   "original_price": 100000,
+   "discount_rate": 50,
+   "rating_average": 5.0,
+   "review_count": 10,
+   "quantity_sold": {
+    "text": "Đã bán 1000",
+    "value": 1000
+   }
+  },
+  {
+   "id": 1002,
+   "name": "Fixture phone RISING",
+   "brand_name": "FixtureBrand",
+   "price": 200000,
+   "original_price": 200000,
+   "discount_rate": 10,
+   "rating_average": 4.0,
+   "review_count": 10,
+   "quantity_sold": {
+    "text": "Đã bán 100",
+    "value": 100
+   }
+  },
+  {
+   "id": 1001,
+   "name": "Fixture phone HOT (duplicate)",
+   "brand_name": "FixtureBrand",
+   "price": 100000,
+   "original_price": 100000,
+   "discount_rate": 50,
+   "rating_average": 5.0,
+   "review_count": 10,
+   "quantity_sold": {
+    "text": "Đã bán 1000",
+    "value": 1000
+   }
+  },
+  {
+   "id": null,
+   "name": "Fixture null id",
+   "brand_name": "FixtureBrand",
+   "price": 10000,
+   "original_price": 10000,
+   "discount_rate": 0,
+   "rating_average": 4.0,
+   "review_count": 10,
+   "quantity_sold": {
+    "text": "Đã bán 1",
+    "value": 1
+   }
+  }
+ ]
+}
